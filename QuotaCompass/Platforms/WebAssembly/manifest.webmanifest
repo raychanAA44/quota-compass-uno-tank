@@ -1,0 +1,10 @@
+{
+  "background_color": "#ffffff",
+  "description": "QuotaCompass",
+  "display": "standalone",
+  "name": "QuotaCompass",
+  "short_name": "QuotaCompass",
+  "start_url": "/index.html",
+  "theme_color": "#ffffff",
+  "scope": "/"
+}
