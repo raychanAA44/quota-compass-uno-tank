@@ -1,0 +1,44 @@
+<Page x:Class="QuotaCompass.MainPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:local="using:QuotaCompass"
+      Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+  <Grid Padding="24" RowSpacing="16">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <StackPanel Grid.Row="0" Spacing="4">
+      <TextBlock Text="Quota Compass" FontSize="32" FontWeight="Bold" />
+      <TextBlock Text="AI credits expiry radar — never lose a grant to a silent deadline."
+                 Opacity="0.7" TextWrapping="Wrap" />
+    </StackPanel>
+
+    <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8">
+      <Button x:Name="NavDashboard" Content="Dashboard" Click="NavDashboard_Click" />
+      <Button x:Name="NavTimeline" Content="Expiry Timeline" Click="NavTimeline_Click" />
+      <Button x:Name="NavAdd" Content="Add Entry" Click="NavAdd_Click" />
+      <Button x:Name="NavStats" Content="Stats" Click="NavStats_Click" />
+    </StackPanel>
+
+    <ScrollViewer Grid.Row="2">
+      <Grid>
+        <StackPanel x:Name="DashboardPanel" Spacing="12" />
+        <StackPanel x:Name="TimelinePanel" Spacing="12" Visibility="Collapsed" />
+        <StackPanel x:Name="AddPanel" Spacing="12" Visibility="Collapsed" MaxWidth="520"
+                    HorizontalAlignment="Left">
+          <TextBlock Text="Track a new credit grant" FontSize="20" FontWeight="SemiBold" />
+          <TextBox x:Name="AddVendor" Header="Vendor" PlaceholderText="e.g. Acme AI" />
+          <TextBox x:Name="AddLabel" Header="Grant" PlaceholderText="e.g. Builder credits" />
+          <TextBox x:Name="AddAmount" Header="Amount (USD)" PlaceholderText="100" />
+          <TextBox x:Name="AddDays" Header="Expires in (days)" PlaceholderText="30" />
+          <Button Content="Add to compass" Click="AddEntry_Click" />
+          <TextBlock x:Name="AddStatus" Opacity="0.7" TextWrapping="Wrap" />
+        </StackPanel>
+        <StackPanel x:Name="StatsPanel" Spacing="12" Visibility="Collapsed" />
+      </Grid>
+    </ScrollViewer>
+  </Grid>
+</Page>
